@@ -1,9 +1,6 @@
 # 🛡️ Pipeline ELT Medallion, Calidad de Datos y CI/CD en dbt: PERÚ COMPRAS
 
-![dbt Core](https://shields.io)
-![DuckDB](https://shields.io)
-![GitHub Actions](https://shields.io)
-![DAMA-DMBOK](https://shields.io)
+**Stack Tecnológico:** `dbt Core 1.12.8` • `DuckDB 1.11.1` • `SQL` • `GitHub Actions (CI/CD)` • `Marco DAMA-DMBOK`
 
 Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Evoluciona una arquitectura previa desarrollada en PySpark/Databricks hacia un flujo modular en **dbt Core + DuckDB**, incorporando pruebas automatizadas de calidad de datos, documentación interactiva con grafo de linaje y despliegue continuo (**CI/CD**) mediante **GitHub Actions**.
 
@@ -49,7 +46,8 @@ Cada `push` o `pull_request` a la rama `main` dispara un entorno Linux automatiz
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com
+git clone https://github.com/Erick2511xd/dbt-medallion-peru-compras.git
+
 cd dbt-medallion-peru-compras
 
 # 2. Crear y activar entorno virtual (Python 3.12)
