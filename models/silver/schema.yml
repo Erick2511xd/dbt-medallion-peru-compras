@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: silver_peru_compras
+    description: "Órdenes de compra de PERÚ COMPRAS validadas bajo las 4 reglas de calidad DAMA-DMBOK."
+    columns:
+      - name: orden_electronica
+        description: "Identificador único de la orden electrónica."
+        tests:
+          - unique
+          - not_null
+      - name: ruc_proveedor
+        description: "RUC validado del proveedor adjudicado (11 dígitos)."
+        tests:
+          - not_null
+      - name: total
+        description: "Monto total de la orden en soles (debe ser mayor a cero)."
+        tests:
+          - not_null
