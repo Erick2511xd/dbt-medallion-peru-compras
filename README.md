@@ -36,7 +36,7 @@ El proyecto integra pruebas nativas en `schema.yml` (`unique`, `not_null`) que b
 ![Ejecución dbt build](assets/02_dbt_build_pass.png)
 
 ### 3. Integración Continua en la Nube (GitHub Actions CI/CD)
-Cada `push` o `pull_request` a la rama `main` dispara un entorno Linux automatizado que instala dependencias, reconstruye las capas Medallion y valida las 8 pruebas de calidad sin intervención manual:
+Cada `push` o `pull_request` a la rama `main` dispara un entorno Linux automatizado que instala dependencias, reconstruye las capas Medallion y ejecuta 4 tests de calidad (8 pasos en total: 4 modelos + 4 tests):
 
 ![CI/CD GitHub Actions](assets/04_github_actions_cicd.png)
 
