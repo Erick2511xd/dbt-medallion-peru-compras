@@ -1,8 +1,8 @@
 # 🛡️ Pipeline ELT Medallion, Calidad de Datos y CI/CD en dbt: PERÚ COMPRAS
 
-**Stack Tecnológico:** `dbt Core 1.12.8` • `DuckDB 1.11.1` • `SQL` • `GitHub Actions (CI/CD)` • `Marco DAMA-DMBOK`
+**Stack Tecnológico:** `dbt Core 1.12.8` • `dbt-duckdb 1.11.1` • `DuckDB 2.0.1` • `Apache Airflow 3.x` • `SQL` • `GitHub Actions (CI/CD)` • `Marco DAMA-DMBOK`
 
-Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Evoluciona una arquitectura previa desarrollada en PySpark/Databricks hacia un flujo modular en **dbt Core + DuckDB**, incorporando pruebas automatizadas de calidad de datos, documentación interactiva con grafo de linaje y despliegue continuo (**CI/CD**) mediante **GitHub Actions**.
+Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Evoluciona una arquitectura previa desarrollada en PySpark/Databricks hacia un flujo modular en **dbt Core + DuckDB**, incorporando pruebas automatizadas de calidad de datos, documentación interactiva con grafo de linaje, despliegue continuo (**CI/CD**) mediante **GitHub Actions** y orquestación con **Apache Airflow**.
 
 ---
 
@@ -26,9 +26,11 @@ El flujo transforma los archivos crudos (`ISO-8859-1`, delimitador `;`) a travé
 ## 📊 Resultados de Auditoría y Pruebas Automatizadas
 
 ### 1. Scorecard Ejecutivo (Capa Gold)
-Tras auditar los 17,623 registros correspondientes a los reportes mensuales de PERÚ COMPRAS, el 100% de las órdenes superó exitosamente los controles de integridad, validez y consistencia financiera:
+Tras auditar los **17,623 registros reales** correspondientes a los reportes mensuales de PERÚ COMPRAS, el **100%** superó exitosamente los controles de integridad, validez y consistencia financiera, confirmando la estabilidad estructural de la fuente oficial. Para garantizar la efectividad de la tabla de cuarentena (`quarantine_peru_compras`), la lógica de enrutamiento y captura de reglas incumplidas fue validada previamente mediante **pruebas con registros sintéticos corruptos** (duplicados, RUC inválidos, descuadres financieros y fechas incoherentes).
 
 ![Scorecard Gold](assets/01_scorecard_gold.png)
+
+
 
 ### 2. Ejecución Integral y Tests de Calidad (`dbt build`)
 El proyecto integra pruebas nativas en `schema.yml` (`unique`, `not_null`) que bloquean el avance hacia la capa Gold si se detecta corrupción en los datos:
@@ -36,9 +38,18 @@ El proyecto integra pruebas nativas en `schema.yml` (`unique`, `not_null`) que b
 ![Ejecución dbt build](assets/02_dbt_build_pass.png)
 
 ### 3. Integración Continua en la Nube (GitHub Actions CI/CD)
-Cada `push` o `pull_request` a la rama `main` dispara un entorno Linux automatizado que instala dependencias, reconstruye las capas Medallion y ejecuta 4 tests de calidad (8 pasos en total: 4 modelos + 4 tests):
+Cada `push` o `pull_request` a la rama `main` dispara un entorno Linux automatizado que instala dependencias, reconstruye las capas Medallion y ejecuta 4 tests de calidad (8 pasos en total: 4 modelos + 4 tests) sin intervención manual:
 
 ![CI/CD GitHub Actions](assets/04_github_actions_cicd.png)
+
+### 4. Orquestación con Airflow
+Un DAG de Airflow (`peru_compras_dbt`, definido en `dags/dag_peru_compras.py`) ejecuta el pipeline en dos tareas encadenadas: `dbt_run` (construye Bronze, cuarentena, Silver y Gold) y luego `dbt_test` (ejecuta los 4 tests de calidad). Si `dbt_run` falla, `dbt_test` no se ejecuta.
+
+![DAG de Airflow](assets/05_airflow_dag_grafo.png)
+
+![Log de dbt_test en Airflow](assets/06_airflow_dbt_test_pass.png)
+
+> Esta ejecución se hizo de forma local en WSL (Ubuntu); las rutas del DAG corresponden a ese entorno.
 
 ---
 
@@ -52,7 +63,10 @@ cd dbt-medallion-peru-compras
 
 # 2. Crear y activar entorno virtual (Python 3.12)
 python -m venv venv
+# Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
+# Linux / WSL (Ubuntu):
+source venv/bin/activate
 
 # 3. Instalar dependencias
 pip install -r requirements.txt
