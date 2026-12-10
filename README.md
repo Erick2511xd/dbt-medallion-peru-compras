@@ -26,7 +26,7 @@ El flujo transforma los archivos crudos (`ISO-8859-1`, delimitador `;`) a travé
 ## 📊 Resultados de Auditoría y Pruebas Automatizadas
 
 ### 1. Scorecard Ejecutivo (Capa Gold)
-Tras auditar los **17,623 registros reales** correspondientes a los reportes mensuales de PERÚ COMPRAS, el **100%** superó exitosamente los controles de integridad, validez y consistencia financiera, confirmando la estabilidad estructural de la fuente oficial. Para garantizar la efectividad de la tabla de cuarentena (`quarantine_peru_compras`), la lógica de enrutamiento y captura de reglas incumplidas fue validada previamente mediante **pruebas con registros sintéticos corruptos** (duplicados, RUC inválidos, descuadres financieros y fechas incoherentes).
+Tras auditar los **17,623 registros reales** correspondientes a los reportes mensuales de PERÚ COMPRAS, el **100%** superó exitosamente los controles de integridad, validez y consistencia financiera, confirmando la estabilidad estructural de la fuente oficial. Para garantizar la efectividad de la tabla de cuarentena, la lógica de las 4 reglas fue validada en el proyecto de Databricks con 759 registros sintéticos corruptos (duplicados, RUC inválidos, descuadres financieros y fechas incoherentes), donde el motor detectó el 100%.
 
 ![Scorecard Gold](assets/01_scorecard_gold.png)
 
