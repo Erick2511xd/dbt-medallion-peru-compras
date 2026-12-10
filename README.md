@@ -2,7 +2,7 @@
 
 **Stack Tecnológico:** `dbt Core 1.12.8` • `dbt-duckdb 1.11.1` • `DuckDB 2.0.1` • `Apache Airflow 3.x` • `SQL` • `GitHub Actions (CI/CD)` • `Marco DAMA-DMBOK`
 
-Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Evoluciona una arquitectura previa desarrollada en PySpark/Databricks hacia un flujo modular en **dbt Core + DuckDB**, incorporando pruebas automatizadas de calidad de datos, documentación interactiva con grafo de linaje, despliegue continuo (**CI/CD**) mediante **GitHub Actions** y orquestación con **Apache Airflow**.
+Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Evoluciona una [arquitectura previa desarrollada en PySpark/Databricks](https://github.com/Erick2511xd/auditoria-calidad-datos-peru-compras) (donde se validó el motor de cuarentena detectando el 100% de 759 anomalías inyectadas) hacia un flujo modular en **dbt Core + DuckDB**, incorporando pruebas automatizadas, linaje, **CI/CD** con **GitHub Actions**, orquestación con **Apache Airflow** y empaquetado en **Docker**.
 
 ---
 
@@ -77,4 +77,8 @@ dbt build --profiles-dir .
 # 5. Generar y visualizar el catálogo y grafo de linaje
 dbt docs generate --profiles-dir .
 dbt docs serve --profiles-dir .
+
+# 6. Ejecutar con Docker (opcional, sin instalar dependencias locales)
+docker build -t dbt-peru-compras .
+docker run --rm dbt-peru-compras
 ```
