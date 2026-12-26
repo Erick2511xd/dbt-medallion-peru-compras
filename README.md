@@ -100,3 +100,6 @@ dbt docs serve --profiles-dir .
 docker build -t dbt-peru-compras .
 docker run --rm dbt-peru-compras
 ```
+> Probado en WSL (Ubuntu) con Docker Desktop: `docker build` y `docker run` completan con `PASS=8 ERROR=0`.
+
+![Ejecución en Docker](assets/07_docker_run_pass.png)
