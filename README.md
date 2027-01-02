@@ -2,7 +2,7 @@
 
 **Stack Tecnológico:** `dbt Core 1.12.8` • `dbt-duckdb 1.11.1` • `DuckDB 2.0.1` • `Apache Airflow 3.x (probado en local)` • `Docker` • `SQL` • `GitHub Actions (CI)` • `Dimensiones de calidad DAMA-DMBOK`
 
-Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Es la evolución de dos proyectos previos sobre los mismos datos: una [arquitectura en PySpark/Databricks](https://github.com/Erick2511xd/auditoria-calidad-datos-peru-compras) (donde probé las reglas con 759 anomalías inyectadas, detectadas al 100%) y un [pipeline ETL en Python](https://github.com/Erick2511xd/ingesta-peru-compras-python) con pandas, DuckDB y pytest. Aquí reconstruyo el flujo de forma modular con **dbt Core + DuckDB**, con pruebas automatizadas, linaje, **CI** con **GitHub Actions**, orquestación con **Apache Airflow** (probada en local) y empaquetado en **Docker**.
+Este proyecto implementa un pipeline moderno de **Analytics & Data Engineering** sobre **17,623 órdenes de compra electrónicas reales** de **PERÚ COMPRAS**. Es la evolución de dos proyectos previos sobre los mismos datos: una [arquitectura en PySpark/Databricks](https://github.com/Erick2511xd/auditoria-calidad-datos-peru-compras) (donde probé las reglas con 958 anomalías inyectadas, detectadas al 100%) y un [pipeline ETL en Python](https://github.com/Erick2511xd/ingesta-peru-compras-python) con pandas, DuckDB y pytest. Aquí reconstruyo el flujo de forma modular con **dbt Core + DuckDB**, con pruebas automatizadas, linaje, **CI** con **GitHub Actions**, orquestación con **Apache Airflow** (probada en local) y empaquetado en **Docker**.
 
 ---
 
@@ -36,7 +36,7 @@ El flujo transforma los archivos crudos (`ISO-8859-1`, delimitador `;`) a travé
 ### 1. Scorecard (Capa Gold)
 Sobre los **17,623 registros reales**, el **100%** cumplió las 4 reglas: 0 registros en cuarentena. Esto indica que la fuente no incumple estas reglas; no garantiza que esté libre de otros tipos de error.
 
-Las reglas de este proyecto son equivalentes a las del proyecto de Databricks, donde las probé con 759 anomalías que inyecté a propósito (RUC inválidos, montos negativos y fechas incoherentes) y todas fueron detectadas. En esa prueba no inyecté órdenes duplicadas, por lo que la regla de unicidad no se probó con casos negativos.
+Las reglas de este proyecto son equivalentes a las del proyecto de Databricks, donde las probé con 958 anomalías que inyecté a propósito (RUC inválidos, montos negativos y fechas incoherentes) y todas fueron detectadas. En esa prueba no inyecté órdenes duplicadas, por lo que la regla de unicidad no se probó con casos negativos.
 
 ![Scorecard Gold](assets/01_scorecard_gold.png)
 
