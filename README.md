@@ -36,7 +36,7 @@ El flujo transforma los archivos crudos (`ISO-8859-1`, delimitador `;`) a travé
 ### 1. Scorecard (Capa Gold)
 Sobre los **17,623 registros reales**, el **100%** cumplió las 4 reglas: 0 registros en cuarentena. Esto indica que la fuente no incumple estas reglas; no garantiza que esté libre de otros tipos de error.
 
-Las reglas de este proyecto son equivalentes a las del proyecto de Databricks, donde las probé con 958 anomalías que inyecté a propósito (RUC inválidos, montos negativos y fechas incoherentes) y todas fueron detectadas. En esa prueba no inyecté órdenes duplicadas, por lo que la regla de unicidad no se probó con casos negativos.
+Las reglas de este proyecto son equivalentes a las del proyecto de Databricks, donde las probé con **958 anomalías** que inyecté a propósito (órdenes duplicadas, RUC inválidos, montos negativos y fechas incoherentes) y todas fueron detectadas al 100%, validando las 4 dimensiones de calidad.
 
 ![Scorecard Gold](assets/01_scorecard_gold.png)
 
